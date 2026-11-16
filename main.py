@@ -64,11 +64,6 @@ try:
 except ImportError:
     LibraryWatcher = None
 
-try:
-    from dialog_manager import DialogManager
-except ImportError:
-    DialogManager = None
-
 
 DB_FILE = "library.db"
 
