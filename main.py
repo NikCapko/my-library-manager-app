@@ -1671,9 +1671,6 @@ class LibraryApp(QMainWindow):
         self.scan_cancel_btn.clicked.connect(self._cancel_scan)
         self.statusBar().addPermanentWidget(self.scan_cancel_btn)
 
-        # Горячие клавиши
-        # QShortcut(QKeySequence("Return"), self.table, activated=self._open_from_table)
-
         # сортировка по клику на заголовок
         self.table.horizontalHeader().sectionClicked.connect(self._sort_column)
         self._sort_orders = {i: True for i in range(8)}
@@ -1721,6 +1718,14 @@ class LibraryApp(QMainWindow):
             self,
             activated=self._open_from_table,
         )
+
+        # Enter / Return — открыть файл выбранной книги.
+        # Контекст WidgetWithChildrenShortcut: срабатывает только когда фокус
+        # в таблице, поэтому не мешает Enter в поиске и диалогах.
+        for key in ("Return", "Enter"):
+            shortcut = QShortcut(QKeySequence(key), self.table)
+            shortcut.setContext(Qt.WidgetWithChildrenShortcut)
+            shortcut.activated.connect(self._open_from_table)
 
         # Del — удалить запись из библиотеки (с подтверждением)
         QShortcut(
